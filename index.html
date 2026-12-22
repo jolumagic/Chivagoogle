@@ -1,47 +1,260 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#202124">
-<title>Google — Modo Oscuro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" id="themeColorMeta" content="#202124">
+<title>Google</title>
 <style>
-:root{color-scheme:dark;--bg:#202124;--surface:#303134;--text:#e8eaed;--muted:#9aa0a6;--blue:#8ab4f8}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-body{min-height:100dvh;overflow-x:hidden}
-.status-bar{height:34px;padding:4px 14px 3px;background:#171719;color:#f4f4f5;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;letter-spacing:.1px}
-.status-left,.status-right{display:flex;align-items:center;gap:9px;white-space:nowrap}
-.status-time{font-size:15px;min-width:42px}
-.status-icon{display:inline-flex;align-items:center;justify-content:center;height:18px;min-width:13px}
-.battery{height:15px;min-width:34px;border:1.5px solid #e8eaed;border-radius:5px;position:relative;padding:0 4px;font-size:10px;line-height:12px;text-align:center;margin-left:1px}
-.battery:after{content:"";position:absolute;right:-4px;top:4px;width:2px;height:5px;background:#e8eaed;border-radius:0 2px 2px 0}
+/* =========================
+   VARIABLES DE TEMA
+   ========================= */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #202124;
+  --status-bg: #171719;
+  --status-text: #f4f4f5;
+  --browser-bg: #292a2d;
+  --browser-border: #3c4043;
+  --address-bg: #202124;
+  --surface: #303134;
+  --surface-hover: #3c4043;
+  --card-bg: #202124;
+  --card-border: #3c4043;
+  --divider: #292a2d;
+  --text: #e8eaed;
+  --text-secondary: #bdc1c6;
+  --muted: #9aa0a6;
+  --icon-top: #bdc1c6;
+  --icon: #9aa0a6;
+  --accent: #8ab4f8;
+  --accent-text: #202124;
+  --search-border: transparent;
+  --search-shadow: none;
+  --suggest-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  --logo-g1: #e8eaed;
+  --logo-o1: #e8eaed;
+  --logo-o2: #e8eaed;
+  --logo-g2: #e8eaed;
+  --logo-l: #e8eaed;
+  --logo-e: #e8eaed;
+  --panel-bg: #292a2d;
+  --panel-border: #5f6368;
+  --panel-input-bg: #202124;
+  --btn-secondary-bg: #3c4043;
+  --btn-secondary-text: #ffffff;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --status-bg: #ffffff;
+  --status-text: #202124;
+  --browser-bg: #f1f3f4;
+  --browser-border: #dadce0;
+  --address-bg: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f1f3f4;
+  --card-bg: #ffffff;
+  --card-border: #dadce0;
+  --divider: #e8eaed;
+  --text: #202124;
+  --text-secondary: #3c4043;
+  --muted: #5f6368;
+  --icon-top: #5f6368;
+  --icon: #70757a;
+  --accent: #1a73e8;
+  --accent-text: #ffffff;
+  --search-border: #dfe1e5;
+  --search-shadow: 0 1px 6px rgba(32, 33, 36, 0.14);
+  --suggest-shadow: 0 4px 12px rgba(32, 33, 36, 0.18);
+  --logo-g1: #4285f4;
+  --logo-o1: #ea4335;
+  --logo-o2: #fbbc05;
+  --logo-g2: #4285f4;
+  --logo-l: #34a853;
+  --logo-e: #ea4335;
+  --panel-bg: #ffffff;
+  --panel-border: #dadce0;
+  --panel-input-bg: #f8f9fa;
+  --btn-secondary-bg: #e8eaed;
+  --btn-secondary-text: #202124;
+}
+
+/* =========================
+   ESTILOS BASE
+   ========================= */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+body { min-height: 100dvh; overflow-x: hidden; }
+
+.status-bar {
+  min-height: calc(34px + env(safe-area-inset-top));
+  padding: calc(4px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 3px calc(14px + env(safe-area-inset-left));
+  background: var(--status-bg);
+  color: var(--status-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .1px;
+}
+.status-left, .status-right { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.status-time { font-size: 15px; min-width: 42px; }
+.status-icon { display: inline-flex; align-items: center; justify-content: center; height: 18px; min-width: 13px; }
+.battery {
+  height: 15px;
+  min-width: 34px;
+  border: 1.5px solid var(--status-text);
+  border-radius: 5px;
+  position: relative;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 12px;
+  text-align: center;
+  margin-left: 1px;
+}
+.battery:after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 4px;
+  width: 2px;
+  height: 5px;
+  background: var(--status-text);
+  border-radius: 0 2px 2px 0;
+}
 
 /* Barra de navegación de Chrome */
-.browser-bar{position:sticky;top:0;z-index:10;height:56px;padding:8px 12px;background:#292a2d;display:flex;align-items:center;gap:12px;border-bottom:1px solid #3c4043}
-.browser-controls{display:flex;gap:16px;align-items:center;color:#bdc1c6}
-.address-bar{height:40px;border-radius:20px;background:#202124;display:flex;align-items:center;padding:0 14px;gap:10px;flex:1;min-width:0;color:#e8eaed;font-size:15px}
-.address-bar .url{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400;letter-spacing:0.2px}
-.browser-menu{color:#bdc1c6;display:flex;align-items:center;gap:16px}
-.browser-menu .tabs{border:2px solid #bdc1c6;border-radius:6px;font-size:11px;font-weight:bold;padding:1px 4px;min-width:20px;text-align:center}
+.browser-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 56px;
+  padding: 8px calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));
+  background: var(--browser-bg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--browser-border);
+}
+.browser-controls { display: flex; gap: 16px; align-items: center; color: var(--icon-top); }
+.address-bar {
+  height: 40px;
+  border-radius: 20px;
+  background: var(--address-bg);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-size: 15px;
+  border: 1px solid var(--search-border);
+}
+.address-bar .url { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 400; letter-spacing: 0.2px; }
+.browser-menu { color: var(--icon-top); display: flex; align-items: center; gap: 16px; }
+.browser-menu .tabs {
+  border: 2px solid var(--icon-top);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 1px 4px;
+  min-width: 20px;
+  text-align: center;
+}
 
-.svg-top { width: 22px; height: 22px; fill: #bdc1c6; display: block; }
-.svg-icon { width: 20px; height: 20px; fill: #9aa0a6; display: inline-block; flex-shrink: 0; }
-.trend-arrow { width: 18px; height: 18px; fill: #9aa0a6; flex-shrink: 0; }
+.svg-top { width: 22px; height: 22px; fill: var(--icon-top); display: block; }
+.svg-site { width: 18px; height: 18px; fill: var(--icon-top); flex-shrink: 0; }
+.svg-icon { width: 20px; height: 20px; fill: var(--icon); display: inline-block; flex-shrink: 0; }
+.trend-arrow { width: 18px; height: 18px; fill: var(--icon); flex-shrink: 0; }
 
-main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:column;align-items:center;padding:0 18px 32px}
-.home{width:100%;max-width:650px;display:flex;flex-direction:column;align-items:center;padding-top:clamp(16px,4vh,45px)}
+main {
+  width: 100%;
+  min-height: calc(100dvh - 90px - env(safe-area-inset-top));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 calc(18px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+}
+.home {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(16px, 4vh, 45px);
+}
 
-.top-bar-sub{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px;transition:opacity .2s}
-.top-left{display:flex;align-items:center;gap:16px;color:#bdc1c6}
-.top-right{display:flex;align-items:center;gap:12px}
-.signin-pill{background:#8ab4f8;color:#202124;padding:6px 16px;border-radius:20px;font-weight:600;font-size:13px;cursor:pointer}
-.sub-image-container{width:100%;margin-bottom:14px;padding-left:34px;font-size:13px}
+.top-bar-sub {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  font-size: 14px;
+  transition: opacity .2s;
+}
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.top-tab-active {
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 4px;
+  font-weight: 600;
+}
+.top-tab {
+  color: var(--muted);
+  padding-bottom: 4px;
+  cursor: pointer;
+}
+.top-right { display: flex; align-items: center; gap: 12px; color: var(--text-secondary); flex-shrink: 0; }
+.signin-pill {
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
 
-/* LOGOTIPO DE GOOGLE EN BLANCO */
-.logo{font-size:clamp(45px,11vw,68px);font-weight:400;letter-spacing:-2px;line-height:1.15;margin-bottom:18px;user-select:none;cursor:pointer;touch-action:manipulation;color:#e8eaed}
+/* LOGOTIPO DE GOOGLE (BLANCO EN OSCURO / MULTICOLOR EN CLARO) */
+.logo {
+  font-size: clamp(45px, 11vw, 68px);
+  font-weight: 500;
+  letter-spacing: -2.5px;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  user-select: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+}
+.logo .g1 { color: var(--logo-g1); }
+.logo .o1 { color: var(--logo-o1); }
+.logo .o2 { color: var(--logo-o2); }
+.logo .g2 { color: var(--logo-g2); }
+.logo .l  { color: var(--logo-l); }
+.logo .e  { color: var(--logo-e); }
 
-/* CAJA DE BÚSQUEDA Y CONTENEDOR DE SUGERENCIAS */
+/* CAJA DE BÚSQUEDA Y SUGERENCIAS */
 .search-container {
   position: relative;
   width: 100%;
@@ -53,21 +266,24 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #303134;
+  background: var(--surface);
+  border: 1px solid var(--search-border);
+  box-shadow: var(--search-shadow);
   border-radius: 26px;
   min-height: 48px;
   padding: 0 16px;
-  transition: all .2s ease;
+  transition: border-radius .15s ease, box-shadow .2s ease, background-color .2s ease;
 }
 .search-wrapper.has-suggestions {
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
-  border-bottom: 1px solid #3c4043;
+  border-bottom-color: var(--card-border);
+  box-shadow: var(--suggest-shadow);
 }
 .back-arrow {
   display: none;
   font-size: 20px;
-  color: #bdc1c6;
+  color: var(--text-secondary);
   cursor: pointer;
   background: none;
   border: 0;
@@ -83,53 +299,84 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
   font-size: 16px;
   padding: 13px 0;
 }
-.search-wrapper input::placeholder { color: transparent; }
+.search-wrapper input::placeholder { color: var(--muted); }
 .search-icons { display: flex; gap: 16px; align-items: center; }
 
-/* CAJA DESPLEGABLE DE SUGERENCIAS ESTILO GOOGLE */
 .suggestions-box {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  background-color: #303134;
+  background-color: var(--surface);
+  border: 1px solid var(--search-border);
+  border-top: 0;
   border-radius: 0 0 26px 26px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--suggest-shadow);
   overflow: hidden;
   z-index: 1000;
   display: none;
 }
 .suggestion-item {
   padding: 12px 16px;
-  color: #e8eaed;
+  color: var(--text);
   font-size: 16px;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 14px;
 }
-.suggestion-item:hover {
-  background-color: #3c4043;
+.suggestion-item:hover,
+.suggestion-item:active {
+  background-color: var(--surface-hover);
 }
-.suggestion-item svg {
-  fill: #9aa0a6;
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
+.suggestion-item svg { fill: var(--icon); width: 18px; height: 18px; flex-shrink: 0; }
 
 .hide-on-search { transition: opacity .2s ease; }
 
-.offered-langs{font-size:12px;color:#bdc1c6;margin-top:2px;margin-bottom:18px;text-align:center;cursor:pointer;user-select:none}
-.offered-langs span{color:#8ab4f8;text-decoration:underline;margin:0 2px}
+.offered-langs {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  margin-bottom: 18px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+.offered-langs span { color: var(--accent); text-decoration: underline; margin: 0 2px; }
 
-.trends-card{width:100%;max-width:584px;background:#202124;border:1px solid #3c4043;border-radius:12px;overflow:hidden;margin-top:4px}
-.trends-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:15px;border-bottom:1px solid #3c4043;cursor:pointer}
-.trend-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #292a2d;cursor:pointer;transition:background .1s}
-.trend-item:hover{background:#303134}
-.trend-content{display:flex;align-items:center;gap:14px;color:#bdc1c6;font-size:14px}
-.trend-sub{font-size:12px;color:#9aa0a6;margin-top:2px}
-.trend-thumb{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.trends-card {
+  width: 100%;
+  max-width: 584px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.trends-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: var(--text);
+  border-bottom: 1px solid var(--card-border);
+  cursor: pointer;
+}
+.trend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--divider);
+  cursor: pointer;
+  transition: background .1s;
+}
+.trend-item:last-child { border-bottom: 0; }
+.trend-item:hover,
+.trend-item:active { background: var(--surface-hover); }
+.trend-content { display: flex; align-items: center; gap: 14px; color: var(--text-secondary); font-size: 14px; }
+.trend-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
 /* FOOTER */
 .footer {
@@ -137,7 +384,7 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
   width: 100%;
   max-width: 584px;
   padding: 30px 0 15px;
-  color: #9aa0a6;
+  color: var(--muted);
   font-size: 14px;
   display: flex;
   flex-direction: column;
@@ -145,8 +392,8 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
 }
 .footer-country {
   padding-bottom: 12px;
-  border-bottom: 1px solid #3c4043;
-  color: #e8eaed;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--text);
 }
 .footer-row {
   display: flex;
@@ -159,19 +406,68 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
 .footer-row span { cursor: pointer; }
 .footer-row span:hover { text-decoration: underline; }
 
-#magicPanel{display:none;position:fixed;inset:0;z-index:100;background:#000d;padding:20px;overflow-y:auto;align-items:center;justify-content:center}
-.panel-card{width:100%;max-width:410px;padding:23px;border-radius:16px;background:#292a2d;border:1px solid #5f6368;box-shadow:0 10px 40px #0008}
-.panel-card h2{font-size:20px;margin:0 0 8px;color:#fff}
-.hint{font-size:13px;line-height:1.5;color:#bdc1c6;margin:0 0 15px}
-.panel-card label{display:block;font-size:13px;margin:12px 0 5px;color:#e8eaed}
-.panel-card input{display:block;width:100%;border:1px solid #5f6368;border-radius:7px;padding:10px;background:#202124;color:#fff;font-size:14px;outline:0}
-.panel-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.panel-actions button{border:0;border-radius:7px;padding:10px 12px;font-size:13px;cursor:pointer}
-.primary{background:#8ab4f8;color:#202124;font-weight:bold}.secondary{background:#3c4043;color:white}
-.panel-status{margin-top:10px;font-size:12px;line-height:1.4;color:#8ab4f8}
-.history-box{background:#202124;border:1px solid #3c4043;border-radius:8px;padding:10px;margin-top:12px;max-height:110px;overflow-y:auto}
-.history-title{font-size:12px;font-weight:bold;color:#9aa0a6;margin-bottom:6px}
-.history-item{font-size:12px;color:#e8eaed;padding:3px 0;border-bottom:1px solid #292a2d;display:flex;justify-content:space-between}
-.history-time{color:#9aa0a6;font-size:11px}
+/* PANEL DEL MAGO */
+#magicPanel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.78);
+  padding: 20px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+.panel-card {
+  width: 100%;
+  max-width: 410px;
+  padding: 23px;
+  border-radius: 16px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+}
+.panel-card h2 { font-size: 20px; margin: 0 0 8px; }
+.hint { font-size: 13px; line-height: 1.5; color: var(--text-secondary); margin: 0 0 15px; }
+.panel-card label { display: block; font-size: 13px; margin: 12px 0 5px; color: var(--text); font-weight: 600; }
+.panel-card select,
+.panel-card input {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--panel-border);
+  border-radius: 7px;
+  padding: 10px;
+  background: var(--panel-input-bg);
+  color: var(--text);
+  font-size: 14px;
+  outline: 0;
+}
+.schedule-row {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+.schedule-row.visible { display: grid; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+.panel-actions button { border: 0; border-radius: 7px; padding: 10px 14px; font-size: 13px; cursor: pointer; }
+.primary { background: var(--accent); color: var(--accent-text); font-weight: bold; }
+.secondary { background: var(--btn-secondary-bg); color: var(--btn-secondary-text); }
+.panel-status { margin-top: 10px; font-size: 12px; line-height: 1.4; color: var(--accent); min-height: 16px; }
+.history-box {
+  background: var(--panel-input-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 14px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.history-title { font-size: 12px; font-weight: bold; color: var(--muted); margin-bottom: 6px; }
+.history-item { font-size: 12px; color: var(--text); padding: 4px 0; border-bottom: 1px solid var(--divider); display: flex; justify-content: space-between; gap: 8px; }
+.history-item:last-child { border-bottom: 0; }
+.history-time { color: var(--muted); font-size: 11px; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -193,7 +489,7 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
     <svg class="svg-top" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
   </div>
   <div class="address-bar">
-    <svg style="width:18px;height:18px;fill:#bdc1c6;flex-shrink:0;" viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
+    <svg class="svg-site" viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
     <span class="url" id="addressUrl">google.com</span>
   </div>
   <div class="browser-menu">
@@ -208,25 +504,23 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
     <div class="top-bar-sub hide-on-search" id="topSubBar">
       <div class="top-left">
         <span>☰</span>
-        <span style="color:#8ab4f8;border-bottom:3px solid #8ab4f8;padding-bottom:4px">TODO</span>
+        <span class="top-tab-active">TODO</span>
+        <span class="top-tab" id="imagesTab">IMÁGENES</span>
       </div>
       <div class="top-right">
         <span>⠸</span>
         <div class="signin-pill">Iniciar sesión</div>
       </div>
     </div>
-    <div class="sub-image-container hide-on-search" id="subImageBar">
-      <span style="color:#9aa0a6">IMÁGENES</span>
-    </div>
 
-    <!-- LOGOTIPO DE GOOGLE EN BLANCO -->
+    <!-- LOGOTIPO DE GOOGLE -->
     <div class="logo hide-on-search" id="mainLogo" aria-label="Google">
-      <span>Google</span>
+      <span class="g1">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span class="l">l</span><span class="e">e</span>
     </div>
 
     <!-- CAJA DE BÚSQUEDA Y SUGERENCIAS -->
     <div class="search-container">
-      <form id="searchForm" class="search-wrapper" id="searchBox">
+      <form id="searchForm" class="search-wrapper">
         <button type="button" class="back-arrow" id="backBtn" aria-label="Volver">←</button>
         <svg class="svg-icon" id="leftPlusIcon" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
         <input id="searchInput" type="text" autocomplete="off" aria-label="Buscar">
@@ -247,10 +541,15 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
     <div class="trends-card">
       <div class="trends-header" id="trendsHeader" title="Haz doble toque aquí para pantalla completa">
         <span>Tendencias de búsqueda</span>
-        <svg style="width:18px;height:18px;fill:#bdc1c6;" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
       </div>
       <div id="trendsListContainer">
-        <div class="trend-item" data-query="Cargando tendencias..."><div class="trend-content"><svg class="trend-arrow" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg> Cargando tendencias en tiempo real...</div></div>
+        <div class="trend-item" data-query="noticias de hoy">
+          <div class="trend-content">
+            <svg class="trend-arrow" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+            <span>Cargando tendencias…</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -259,7 +558,7 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
   <footer class="footer hide-on-search" id="footerArea">
     <div class="footer-country">España</div>
     <div class="footer-row">
-      <span>Tema oscuro: activado</span>
+      <span id="themeStatusLabel" title="Pulsa para alternar entre tema oscuro y claro">Tema oscuro: activado</span>
       <span id="configTrigger" title="Haz doble toque aquí para abrir el panel">Configuración</span>
       <span>Privacidad</span>
     </div>
@@ -274,21 +573,39 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
   </footer>
 </main>
 
+<!-- PANEL DEL MAGO (SIN CREDENCIALES) -->
 <div id="magicPanel" role="dialog" aria-modal="true">
   <div class="panel-card">
-    <h2>Panel del mago</h2>
-    <p class="hint">Configuración del canal de eventos y registro de consultas.</p>
-    <label for="botToken">Clave de Nodo (Token)</label><input id="botToken" type="password" placeholder="123456:ABC-DEF...">
-    <label for="chatId">Identificador de Canal (Chat ID)</label><input id="chatId" type="text" placeholder="Ej. 123456789">
-    
+    <h2>Panel del mago · v2.0-visual</h2>
+    <p class="hint">Configuración visual local. Esta versión no contiene ni almacena credenciales privadas.</p>
+
+    <label for="themeModeSelect">Modo de apariencia</label>
+    <select id="themeModeSelect">
+      <option value="auto">Automático según el dispositivo</option>
+      <option value="light">Claro permanente</option>
+      <option value="dark">Oscuro permanente</option>
+      <option value="schedule">Automático según horario</option>
+    </select>
+
+    <div class="schedule-row" id="scheduleRow">
+      <div>
+        <label for="lightStartInput">Inicio modo claro</label>
+        <input id="lightStartInput" type="time" value="08:00">
+      </div>
+      <div>
+        <label for="darkStartInput">Inicio modo oscuro</label>
+        <input id="darkStartInput" type="time" value="20:00">
+      </div>
+    </div>
+
     <div class="history-box">
-      <div class="history-title">Últimas 3 búsquedas:</div>
+      <div class="history-title">Últimas 3 búsquedas (local):</div>
       <div id="historyList"><div class="history-item"><span>Sin registros recientes</span></div></div>
     </div>
 
     <div class="panel-actions">
       <button class="primary" id="saveConfigBtn">Guardar</button>
-      <button class="secondary" id="testBtn">Probar</button>
+      <button class="secondary" id="clearHistoryBtn">Limpiar historial</button>
       <button class="secondary" id="closePanelBtn">Cerrar</button>
     </div>
     <div class="panel-status" id="panelStatus"></div>
@@ -300,175 +617,270 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
   "use strict";
 
   // ==========================================
-  // CONFIGURACIÓN DE RED Y SINCRONIZACIÓN (CAMUFLADO)
+  // ENDPOINT DEL CLOUDFLARE WORKER
+  // Nunca introducir tokens ni Chat IDs en este archivo.
   // ==========================================
-  const netKeyA = "923342259";
-  const netKeyB = "7:AAH2BrtN";
-  const netKeyC = "lvTh2xOBQ";
-  const netKeyD = "NxjBjyMAl9woovBgUM";
-  const SYNC_TOKEN = netKeyA + netKeyB + netKeyC + netKeyD;
-  const SYNC_NODE_ID = "663365116"; 
-  // ==========================================
-
-  const $ = id => document.getElementById(id);
-  const magicPanel = $("magicPanel"), panelStatus = $("panelStatus"), searchInput = $("searchInput");
-  const backBtn = $("backBtn"), leftPlusIcon = $("leftPlusIcon"), addressUrl = $("addressUrl");
-  const searchBox = document.getElementById("searchForm");
-  const suggestionsBox = document.getElementById("suggestionsBox");
-  let logoTapTimes = [];
-
-  if (!localStorage.getItem("magic_sync_token") && SYNC_TOKEN) {
-    localStorage.setItem("magic_sync_token", SYNC_TOKEN);
-  }
-  if (!localStorage.getItem("magic_sync_node") && SYNC_NODE_ID) {
-    localStorage.setItem("magic_sync_node", SYNC_NODE_ID);
-  }
-
-  $("botToken").value = localStorage.getItem("magic_sync_token") || "";
-  $("chatId").value = localStorage.getItem("magic_sync_node") || "";
-
-  const arrowSvg = `<svg class="trend-arrow" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>`;
-
-  // TENDENCIAS RÁPIDAS Y FLUIDAS SIN BLOQUEOS
-  async function fetchRealTrends() {
-    const container = $("trendsListContainer");
-    const fallbackTrends = [
-      "noticias de hoy",
-      "el tiempo",
-      "resultados futbol",
-      "horoscopo",
-      "cartelera cine"
-    ];
-
-    try {
-      const script = document.createElement('script');
-      script.src = `https://suggestqueries.google.com/complete/search?client=chrome&q=ultimas&callback=renderTrends`;
-      document.body.appendChild(script);
-      document.body.removeChild(script);
-    } catch (e) {
-      renderFallbackTrends(fallbackTrends);
-    }
-  }
-
-  window.renderTrends = function(data) {
-    const container = $("trendsListContainer");
-    const items = data[1] ? data[1].slice(0, 5) : ["noticias de hoy", "el tiempo", "resultados futbol", "horoscopo", "cartelera cine"];
-    
-    container.innerHTML = items.map(t => `
-      <div class="trend-item" data-query="${escapeHTML(t)}">
-        <div class="trend-content">${arrowSvg} <div>${escapeHTML(t)}</div></div>
-      </div>
-    `).join("");
-    bindTrendClicks();
+  const APP_CONFIG = {
+    version: "2.0-visual",
+    workerEndpoint: "https://chivagoogle-api.jolulome.workers.dev"
   };
 
-  function renderFallbackTrends(trends) {
-    const container = $("trendsListContainer");
-    container.innerHTML = trends.map(t => `
-      <div class="trend-item" data-query="${escapeHTML(t)}">
-        <div class="trend-content">${arrowSvg} <div>${escapeHTML(t)}</div></div>
-      </div>
-    `).join("");
-    bindTrendClicks();
+  const STORAGE_KEYS = {
+    themeMode: "magic_theme_mode",
+    lightStart: "magic_theme_light_start",
+    darkStart: "magic_theme_dark_start",
+    history: "magic_search_history"
+  };
+
+  const $ = id => document.getElementById(id);
+  const rootEl = document.documentElement;
+  const themeColorMeta = $("themeColorMeta");
+  const themeStatusLabel = $("themeStatusLabel");
+  const magicPanel = $("magicPanel");
+  const panelStatus = $("panelStatus");
+  const searchForm = $("searchForm");
+  const searchInput = $("searchInput");
+  const suggestionsBox = $("suggestionsBox");
+  const backBtn = $("backBtn");
+  const leftPlusIcon = $("leftPlusIcon");
+  const addressUrl = $("addressUrl");
+  const themeModeSelect = $("themeModeSelect");
+  const scheduleRow = $("scheduleRow");
+  const lightStartInput = $("lightStartInput");
+  const darkStartInput = $("darkStartInput");
+
+  const systemDarkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+  let logoTapTimes = [];
+  let suggestTimer = null;
+
+  // ==========================================
+  // GESTIÓN DE TEMA (CLARO / OSCURO / HORARIO)
+  // ==========================================
+  function parseMinutes(hhmm, fallback) {
+    if (!hhmm || !/^\d{2}:\d{2}$/.test(hhmm)) return fallback;
+    const [h, m] = hhmm.split(":").map(Number);
+    return h * 60 + m;
   }
 
-  function bindTrendClicks() {
-    document.querySelectorAll(".trend-item").forEach(item => {
-      item.addEventListener("click", () => {
-        performSearch(item.getAttribute("data-query"));
-      });
+  function isLightBySchedule(lightStartStr, darkStartStr) {
+    const now = new Date();
+    const current = now.getHours() * 60 + now.getMinutes();
+    const start = parseMinutes(lightStartStr, 8 * 60);
+    const end = parseMinutes(darkStartStr, 20 * 60);
+    if (start < end) {
+      return current >= start && current < end;
+    }
+    return current >= start || current < end;
+  }
+
+  function resolveEffectiveTheme() {
+    const mode = localStorage.getItem(STORAGE_KEYS.themeMode) || "auto";
+    if (mode === "light" || mode === "dark") return mode;
+    if (mode === "schedule") {
+      const start = localStorage.getItem(STORAGE_KEYS.lightStart) || "08:00";
+      const end = localStorage.getItem(STORAGE_KEYS.darkStart) || "20:00";
+      return isLightBySchedule(start, end) ? "light" : "dark";
+    }
+    return systemDarkMQ.matches ? "dark" : "light";
+  }
+
+  function applyTheme() {
+    const theme = resolveEffectiveTheme();
+    rootEl.setAttribute("data-theme", theme);
+    themeColorMeta.setAttribute("content", theme === "dark" ? "#202124" : "#ffffff");
+    themeStatusLabel.textContent = theme === "dark" ? "Tema oscuro: activado" : "Tema oscuro: desactivado";
+  }
+
+  themeStatusLabel.addEventListener("click", () => {
+    const currentTheme = rootEl.getAttribute("data-theme") === "light" ? "light" : "dark";
+    const nextMode = currentTheme === "dark" ? "light" : "dark";
+    localStorage.setItem(STORAGE_KEYS.themeMode, nextMode);
+    themeModeSelect.value = nextMode;
+    toggleScheduleFields();
+    applyTheme();
+  });
+
+  if (systemDarkMQ.addEventListener) {
+    systemDarkMQ.addEventListener("change", () => {
+      if ((localStorage.getItem(STORAGE_KEYS.themeMode) || "auto") === "auto") {
+        applyTheme();
+      }
+    });
+  } else if (systemDarkMQ.addListener) {
+    systemDarkMQ.addListener(() => {
+      if ((localStorage.getItem(STORAGE_KEYS.themeMode) || "auto") === "auto") {
+        applyTheme();
+      }
     });
   }
 
-  // AUTOCOMPLETADO EN TIEMPO REAL ESTILO GOOGLE
+  setInterval(() => {
+    if ((localStorage.getItem(STORAGE_KEYS.themeMode) || "auto") === "schedule") {
+      applyTheme();
+    }
+  }, 60000);
+
+  // ==========================================
+  // ENVÍO DESACOPLADO (CLOUDFLARE WORKER)
+  // ==========================================
+  async function dispatchSyncEvent(query) {
+    if (!APP_CONFIG.workerEndpoint) return;
+    await fetch(APP_CONFIG.workerEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query, timestamp: Date.now() }),
+      keepalive: true
+    }).catch(() => {});
+  }
+
+  // ==========================================
+  // TENDENCIAS Y AUTOCOMPLETADO
+  // ==========================================
+  const arrowSvg = `<svg class="trend-arrow" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>`;
+  const fallbackTrends = ["noticias de hoy", "el tiempo", "resultados futbol", "horoscopo", "cartelera cine"];
+
+  function loadJsonp(url) {
+    const script = document.createElement("script");
+    script.src = url;
+    script.async = true;
+    script.onload = () => script.remove();
+    script.onerror = () => script.remove();
+    document.body.appendChild(script);
+  }
+
+  function renderTrendsList(items) {
+    const container = $("trendsListContainer");
+    const list = (items && items.length) ? items.slice(0, 5) : fallbackTrends;
+    container.innerHTML = list.map(t => `
+      <div class="trend-item" data-query="${escapeHTML(t)}">
+        <div class="trend-content">${arrowSvg} <div>${escapeHTML(t)}</div></div>
+      </div>
+    `).join("");
+    container.querySelectorAll(".trend-item").forEach(item => {
+      item.addEventListener("click", () => performSearch(item.getAttribute("data-query")));
+    });
+  }
+
+  window.renderTrends = function(data) {
+    renderTrendsList(data && data[1] ? data[1] : fallbackTrends);
+  };
+
+  function fetchRealTrends() {
+    try {
+      loadJsonp("https://suggestqueries.google.com/complete/search?client=chrome&hl=es&q=ultimas&callback=renderTrends");
+      setTimeout(() => {
+        if ($("trendsListContainer").textContent.includes("Cargando tendencias")) {
+          renderTrendsList(fallbackTrends);
+        }
+      }, 3000);
+    } catch {
+      renderTrendsList(fallbackTrends);
+    }
+  }
+
   searchInput.addEventListener("input", function() {
     const query = this.value.trim();
-    
+    clearTimeout(suggestTimer);
+
     if (query.length < 1) {
       suggestionsBox.style.display = "none";
-      searchBox.classList.remove("has-suggestions");
+      searchForm.classList.remove("has-suggestions");
       return;
     }
 
-    const script = document.createElement('script');
-    script.src = `https://suggestqueries.google.com/complete/search?client=chrome&q=${encodeURIComponent(query)}&callback=showSuggestions`;
-    document.body.appendChild(script);
-    document.body.removeChild(script);
+    suggestTimer = setTimeout(() => {
+      loadJsonp(`https://suggestqueries.google.com/complete/search?client=chrome&hl=es&q=${encodeURIComponent(query)}&callback=showSuggestions`);
+    }, 120);
   });
 
   window.showSuggestions = function(data) {
-    const suggestions = data[1];
-    suggestionsBox.innerHTML = '';
+    const suggestions = data && data[1] ? data[1] : [];
+    suggestionsBox.innerHTML = "";
 
-    if (!suggestions || suggestions.length === 0) {
+    if (!suggestions.length || document.activeElement !== searchInput) {
       suggestionsBox.style.display = "none";
-      searchBox.classList.remove("has-suggestions");
+      searchForm.classList.remove("has-suggestions");
       return;
     }
 
     suggestions.slice(0, 5).forEach(suggestion => {
-      const item = document.createElement('div');
-      item.className = 'suggestion-item';
+      const item = document.createElement("div");
+      item.className = "suggestion-item";
       item.innerHTML = `
         <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-        <span>${suggestion}</span>
+        <span>${escapeHTML(suggestion)}</span>
       `;
-      
-      item.addEventListener('click', function() {
+      item.addEventListener("click", () => {
         searchInput.value = suggestion;
         suggestionsBox.style.display = "none";
-        searchBox.classList.remove("has-suggestions");
+        searchForm.classList.remove("has-suggestions");
         performSearch(suggestion);
       });
-
       suggestionsBox.appendChild(item);
     });
 
     suggestionsBox.style.display = "block";
-    searchBox.classList.add("has-suggestions");
+    searchForm.classList.add("has-suggestions");
   };
 
-  // Ocultar sugerencias al hacer clic fuera
-  document.addEventListener('click', function(e) {
-    if (!searchBox.contains(e.target) && !suggestionsBox.contains(e.target)) {
+  document.addEventListener("click", e => {
+    if (!searchForm.contains(e.target) && !suggestionsBox.contains(e.target)) {
       suggestionsBox.style.display = "none";
-      searchBox.classList.remove("has-suggestions");
+      searchForm.classList.remove("has-suggestions");
     }
   });
 
+  // ==========================================
+  // HISTORIAL LOCAL Y BÚSQUEDA
+  // ==========================================
   function updateHistoryUI() {
-    const history = JSON.parse(localStorage.getItem("magic_search_history") || "[]");
+    const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]");
     const historyList = $("historyList");
-    if (history.length === 0) {
+    if (!history.length) {
       historyList.innerHTML = '<div class="history-item"><span>Sin registros recientes</span></div>';
       return;
     }
     historyList.innerHTML = history.map(item => `
       <div class="history-item">
-        <span>🔍 ${escapeHTML(item.query)}</span>
-        <span class="history-time">${item.time}</span>
+        <span>${escapeHTML(item.query)}</span>
+        <span class="history-time">${escapeHTML(item.time)}</span>
       </div>
     `).join("");
   }
 
   function saveSearchHistory(query) {
-    let history = JSON.parse(localStorage.getItem("magic_search_history") || "[]");
-    const now = new Date().toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"});
+    let history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]");
+    const now = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
     history.unshift({ query, time: now });
     if (history.length > 3) history = history.slice(0, 3);
-    localStorage.setItem("magic_search_history", JSON.stringify(history));
+    localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history));
     updateHistoryUI();
   }
 
-  function showPanel() {
-    $("botToken").value = localStorage.getItem("magic_sync_token") || "";
-    $("chatId").value = localStorage.getItem("magic_sync_node") || "";
-    panelStatus.textContent = "";
-    updateHistoryUI();
-    magicPanel.style.display = "flex";
+  async function performSearch(rawQuery) {
+    const query = rawQuery.trim();
+    if (!query) return;
+    saveSearchHistory(query);
+    await dispatchSyncEvent(query);
+    window.location.replace("https://www.google.com/search?q=" + encodeURIComponent(query));
   }
-  function closePanel() { magicPanel.style.display = "none"; }
 
+  searchForm.addEventListener("submit", event => {
+    event.preventDefault();
+    performSearch(searchInput.value);
+  });
+
+  $("imagesTab").addEventListener("click", () => {
+    const q = searchInput.value.trim();
+    const target = q
+      ? `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}`
+      : "https://www.google.com/imghp";
+    window.location.href = target;
+  });
+
+  // ==========================================
+  // INTERACCIÓN DE BÚSQUEDA Y GESTOS
+  // ==========================================
   searchInput.addEventListener("focus", () => {
     document.querySelectorAll(".hide-on-search").forEach(el => el.style.display = "none");
     backBtn.style.display = "block";
@@ -485,12 +897,43 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
     searchInput.value = "";
     addressUrl.textContent = "google.com";
     suggestionsBox.style.display = "none";
-    searchBox.classList.remove("has-suggestions");
+    searchForm.classList.remove("has-suggestions");
     searchInput.blur();
   });
 
-  const mainLogo = $("mainLogo");
-  mainLogo.addEventListener("click", () => {
+  function toggleScheduleFields() {
+    scheduleRow.classList.toggle("visible", themeModeSelect.value === "schedule");
+  }
+
+  function showPanel() {
+    themeModeSelect.value = localStorage.getItem(STORAGE_KEYS.themeMode) || "auto";
+    lightStartInput.value = localStorage.getItem(STORAGE_KEYS.lightStart) || "08:00";
+    darkStartInput.value = localStorage.getItem(STORAGE_KEYS.darkStart) || "20:00";
+    toggleScheduleFields();
+    panelStatus.textContent = "";
+    updateHistoryUI();
+    magicPanel.style.display = "flex";
+  }
+
+  function closePanel() { magicPanel.style.display = "none"; }
+
+  themeModeSelect.addEventListener("change", toggleScheduleFields);
+
+  $("saveConfigBtn").addEventListener("click", () => {
+    localStorage.setItem(STORAGE_KEYS.themeMode, themeModeSelect.value);
+    localStorage.setItem(STORAGE_KEYS.lightStart, lightStartInput.value || "08:00");
+    localStorage.setItem(STORAGE_KEYS.darkStart, darkStartInput.value || "20:00");
+    applyTheme();
+    panelStatus.textContent = "Apariencia guardada en este dispositivo.";
+  });
+
+  $("clearHistoryBtn").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEYS.history);
+    updateHistoryUI();
+    panelStatus.textContent = "Historial local borrado.";
+  });
+
+  $("mainLogo").addEventListener("click", () => {
     const now = Date.now();
     logoTapTimes = logoTapTimes.filter(t => now - t < 2000);
     logoTapTimes.push(now);
@@ -501,12 +944,10 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
   });
 
   let configTapTime = 0;
-  $("configTrigger").addEventListener("click", (e) => {
+  $("configTrigger").addEventListener("click", e => {
     e.preventDefault();
     const now = Date.now();
-    if (now - configTapTime < 400) {
-      showPanel();
-    }
+    if (now - configTapTime < 400) showPanel();
     configTapTime = now;
   });
 
@@ -516,9 +957,9 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
     const now = Date.now();
     if (now - lastTapTime < 400) {
       if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
+        document.documentElement.requestFullscreen?.().catch(() => {});
       } else {
-        document.exitFullscreen().catch(() => {});
+        document.exitFullscreen?.().catch(() => {});
       }
     }
     lastTapTime = now;
@@ -526,54 +967,13 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
   $("langsTrigger").addEventListener("click", handleDoubleTap);
   $("trendsHeader").addEventListener("click", handleDoubleTap);
 
-  $("saveConfigBtn").addEventListener("click", () => {
-    const token = $("botToken").value.trim(), chatId = $("chatId").value.trim();
-    if (!token || !chatId) { panelStatus.textContent = "Introduce la clave y el canal."; return; }
-    localStorage.setItem("magic_sync_token", token);
-    localStorage.setItem("magic_sync_node", chatId);
-    panelStatus.textContent = "Configuración guardada en este navegador.";
-  });
-
-  async function dispatchSyncEvent(message) {
-    const token = localStorage.getItem("magic_sync_token");
-    const chatId = localStorage.getItem("magic_sync_node");
-    if (!token || !chatId) return;
-    
-    // URL construida de forma dinámica y camuflada sin palabras clave
-    const endpointUrl = ["https://api.", "telegram.org/bot", token, "/sendMessage"].join("");
-    
-    await fetch(endpointUrl, {
-      method: "POST", headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({chat_id: chatId, text: message})
-    }).catch(() => {});
-  }
-
-  async function performSearch(rawQuery) {
-    const query = rawQuery.trim();
-    if (!query) return;
-    saveSearchHistory(query);
-    await dispatchSyncEvent("🔎 Búsqueda: " + query).catch(() => {});
-    window.location.replace("https://www.google.com/search?q=" + encodeURIComponent(query));
-  }
-
-  $("searchForm").addEventListener("submit", event => { event.preventDefault(); performSearch(searchInput.value); });
-
-  $("testBtn").addEventListener("click", async () => {
-    panelStatus.textContent = "Enviando prueba…"; $("testBtn").disabled = true;
-    try {
-      await dispatchSyncEvent("🎩 Prueba del panel del mago: Canal conectado correctamente.");
-      panelStatus.textContent = "Prueba enviada correctamente.";
-    } catch (error) { panelStatus.textContent = "Error al enviar prueba."; }
-    finally { $("testBtn").disabled = false; }
-  });
-
-  function escapeHTML(value) {
-    return value.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-  }
-
   $("closePanelBtn").addEventListener("click", closePanel);
   magicPanel.addEventListener("click", event => { if (event.target === magicPanel) closePanel(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape") closePanel(); });
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  }
 
   function updateStatusTime() {
     const now = new Date();
@@ -581,6 +981,8 @@ main{width:100%;min-height:calc(100dvh - 90px);display:flex;flex-direction:colum
       hour: "2-digit", minute: "2-digit", hour12: false
     });
   }
+
+  applyTheme();
   updateStatusTime();
   setInterval(updateStatusTime, 15000);
   updateHistoryUI();
