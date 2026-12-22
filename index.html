@@ -97,17 +97,18 @@ html, body {
 body { min-height: 100dvh; overflow-x: hidden; }
 
 .status-bar {
-  min-height: calc(24px + env(safe-area-inset-top));
-  padding: calc(2px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 1px calc(14px + env(safe-area-inset-left));
+  height: 34px;
+  padding: 4px calc(14px + env(safe-area-inset-right)) 3px calc(14px + env(safe-area-inset-left));
   background: var(--status-bg);
   color: var(--status-text);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: .1px;
 }
+
 .status-left, .status-right { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
 .status-time { font-size: 14px; min-width: 40px; }
 .status-icon { display: inline-flex; align-items: center; justify-content: center; height: 16px; min-width: 13px; }
